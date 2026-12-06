@@ -13,7 +13,6 @@ function gearPath(
 ): string {
   const pts: string[] = [];
   const twoPi = Math.PI * 2;
-  // Fewer samples = much cheaper path generation & rendering
   const samples = 12;
 
   for (let t = 0; t < teeth; t++) {
@@ -51,6 +50,75 @@ function gearPath(
   }
   hole.push("Z");
   return `${pts.join(" ")} ${hole.reverse().join(" ")}`;
+}
+
+/** Closed drive-belt path that wraps the three gear outer radii. */
+function beltPath(
+  gears: { cx: number; cy: number; o: number }[],
+  clearance = 4.5,
+): string {
+  // Order gears roughly left-to-right / convex hull for a clean loop
+  const ordered = [...gears].sort((a, b) => a.cx - b.cx || a.cy - b.cy);
+  // Build a rounded envelope by sampling outward normals around each gear in hull order
+  // Simple approach: convex-style tangent loop using expanded radii
+  const pts: { x: number; y: number }[] = [];
+  const expanded = ordered.map((g) => ({ ...g, r: g.o + clearance }));
+
+  // Walk around each gear in angular sectors that face outward from the cluster centroid
+  const cx = expanded.reduce((s, g) => s + g.cx, 0) / expanded.length;
+  const cy = expanded.reduce((s, g) => s + g.cy, 0) / expanded.length;
+
+  // Sort gears by angle around centroid for a stable loop
+  const byAngle = [...expanded].sort(
+    (a, b) => Math.atan2(a.cy - cy, a.cx - cx) - Math.atan2(b.cy - cy, b.cx - cx),
+  );
+
+  for (let i = 0; i < byAngle.length; i++) {
+    const g = byAngle[i];
+    const prev = byAngle[(i - 1 + byAngle.length) % byAngle.length];
+    const next = byAngle[(i + 1) % byAngle.length];
+
+    const aPrev = Math.atan2(prev.cy - g.cy, prev.cx - g.cx);
+    const aNext = Math.atan2(next.cy - g.cy, next.cx - g.cx);
+
+    // External arc from previous tangent direction to next
+    let start = aPrev + Math.PI / 2;
+    let end = aNext - Math.PI / 2;
+    // Normalize sweep to go the long outer way
+    let sweep = end - start;
+    while (sweep <= 0.15) sweep += Math.PI * 2;
+    while (sweep > Math.PI * 2) sweep -= Math.PI * 2;
+    // Prefer the outward arc
+    const mid = start + sweep / 2;
+    const midX = g.cx + Math.cos(mid) * g.r;
+    const midY = g.cy + Math.sin(mid) * g.r;
+    const distMid = (midX - cx) ** 2 + (midY - cy) ** 2;
+    const altStart = aPrev - Math.PI / 2;
+    let altSweep = aNext + Math.PI / 2 - altStart;
+    while (altSweep <= 0.15) altSweep += Math.PI * 2;
+    const altMid = altStart + altSweep / 2;
+    const altX = g.cx + Math.cos(altMid) * g.r;
+    const altY = g.cy + Math.sin(altMid) * g.r;
+    const distAlt = (altX - cx) ** 2 + (altY - cy) ** 2;
+
+    const useStart = distAlt > distMid ? altStart : start;
+    const useSweep = distAlt > distMid ? altSweep : sweep;
+
+    const steps = 16;
+    for (let s = 0; s <= steps; s++) {
+      const ang = useStart + (useSweep * s) / steps;
+      pts.push({
+        x: g.cx + Math.cos(ang) * g.r,
+        y: g.cy + Math.sin(ang) * g.r,
+      });
+    }
+  }
+
+  if (pts.length < 3) return "";
+  const d = pts
+    .map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(2)},${p.y.toFixed(2)}`)
+    .join(" ");
+  return `${d} Z`;
 }
 
 function usePrefersReducedMotion() {
@@ -98,19 +166,15 @@ function useInView<T extends Element>(rootMargin = "120px") {
 type GearSystemProps = { className?: string };
 
 /**
- * Interlocking gears. Heavy visual is preserved on desktop when in view.
- * On reduced-motion, mobile, or when off-screen: static (no continuous animation).
+ * Interlocking gears with a drive belt — barely-moving industrial mark.
+ * Animation pauses when off-screen, tab hidden, or reduced-motion is preferred.
  */
 export function GearSystem({ className }: GearSystemProps) {
   const reducedMotion = usePrefersReducedMotion();
   const tabVisible = useTabVisible();
   const { ref, inView } = useInView<SVGSVGElement>();
 
-  const isCoarse =
-    typeof window !== "undefined" &&
-    window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
-
-  const animate = !reducedMotion && tabVisible && inView && !isCoarse;
+  const animate = !reducedMotion && tabVisible && inView;
 
   const module = 6.6;
   const addendum = module * 0.64;
@@ -161,12 +225,12 @@ export function GearSystem({ className }: GearSystemProps) {
   const phase2 = a12 + Math.PI - Math.PI / n2;
   const phase3 = a13 + Math.PI - Math.PI / n3;
 
-  // Slower durations = less CPU pressure while still looking alive
-  const t1 = 48;
+  // Barely moves — full rotation takes ~3 minutes on the primary gear
+  const t1 = 180;
   const t2 = (t1 * n2) / n1;
   const t3 = (t1 * n3) / n1;
 
-  const pad = 22;
+  const pad = 28;
   const minX = Math.min(g1.cx - o1, g2.cx - o2, g3.cx - o3) - pad;
   const minY = Math.min(g1.cy - o1, g2.cy - o2, g3.cy - o3) - pad;
   const maxX = Math.max(g1.cx + o1, g2.cx + o2, g3.cx + o3) + pad;
@@ -175,6 +239,14 @@ export function GearSystem({ className }: GearSystemProps) {
   const path1 = gearPath(g1.cx, g1.cy, g1.n, g1.o, g1.p, g1.r, g1.hole, phase1);
   const path2 = gearPath(g2.cx, g2.cy, g2.n, g2.o, g2.p, g2.r, g2.hole, phase2);
   const path3 = gearPath(g3.cx, g3.cy, g3.n, g3.o, g3.p, g3.r, g3.hole, phase3);
+  const belt = beltPath(
+    [
+      { cx: g1.cx, cy: g1.cy, o: g1.o },
+      { cx: g2.cx, cy: g2.cy, o: g2.o },
+      { cx: g3.cx, cy: g3.cy, o: g3.o },
+    ],
+    5.2,
+  );
 
   return (
     <svg
@@ -183,7 +255,7 @@ export function GearSystem({ className }: GearSystemProps) {
       className={cn("block", className)}
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="Interlocking machined brass and steel gears"
+      aria-label="Interlocking machined gears with drive belt"
       data-motion={animate ? "live" : "paused"}
     >
       <defs>
@@ -204,10 +276,49 @@ export function GearSystem({ className }: GearSystemProps) {
           <stop offset="45%" stopColor="#15803d" />
           <stop offset="100%" stopColor="#022c16" />
         </linearGradient>
+        <linearGradient id="belt-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#3f3f46" />
+          <stop offset="40%" stopColor="#71717a" />
+          <stop offset="70%" stopColor="#27272a" />
+          <stop offset="100%" stopColor="#18181b" />
+        </linearGradient>
         <filter id="g-ao" x="-20%" y="-20%" width="140%" height="140%">
           <feDropShadow dx="0" dy="2" stdDeviation="1.6" floodColor="#000" floodOpacity="0.45" />
         </filter>
       </defs>
+
+      {/* Drive belt — sits under the gears like an engine serpentine belt */}
+      {belt ? (
+        <g aria-hidden>
+          <path
+            d={belt}
+            fill="none"
+            stroke="url(#belt-grad)"
+            strokeWidth="7.5"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+            opacity="0.92"
+          />
+          <path
+            d={belt}
+            fill="none"
+            stroke="#a1a1aa"
+            strokeWidth="1.15"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+            opacity="0.35"
+          />
+          <path
+            d={belt}
+            fill="none"
+            stroke="#09090b"
+            strokeWidth="0.7"
+            strokeDasharray="3.5 5.5"
+            strokeLinejoin="round"
+            opacity="0.55"
+          />
+        </g>
+      ) : null}
 
       {/* GOLD */}
       <g filter="url(#g-ao)">

@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "GREAT TURBINEZ designs scoped automation for operators. Brief, proposal, build, handoff.",
+          "GREAT TURBINEZ delivers scoped AI and process automation for growing operators. Clear proposals, controlled delivery, measurable outcomes.",
       },
     ],
   }),
@@ -36,32 +36,32 @@ const METRICS = [
 const PATHS = [
   {
     step: "01",
-    title: "Start from the pain",
-    body: "WhatsApp loops, lost leads, retyping, month-end chaos.",
+    title: "Start from the operational pain",
+    body: "WhatsApp overload, lost enquiries, repeated data entry, and slow month-end reporting.",
     to: "/concerns" as const,
-    cta: "Browse concerns",
+    cta: "Browse operational concerns",
   },
   {
     step: "02",
-    title: "Review a service",
-    body: "How we deliver, what is in scope, indicative quotation.",
+    title: "Review our services",
+    body: "Delivery model, scope boundaries, and indicative investment ranges.",
     to: "/services" as const,
     cta: "View services",
   },
   {
     step: "03",
-    title: "Inspect the proof",
-    body: "Situation, install, observed results in the field.",
+    title: "Examine the evidence",
+    body: "Selected engagements: situation, solution installed, and observed results.",
     to: "/work" as const,
-    cta: "View work",
+    cta: "View selected work",
   },
 ] as const;
 
 const CHAPTERS = [
-  { href: "#problem", label: "01 Problem" },
+  { href: "#problem", label: "01 Challenge" },
   { href: "#paths", label: "02 Paths" },
-  { href: "#method", label: "03 Method" },
-  { href: "#proof", label: "04 Proof" },
+  { href: "#method", label: "03 Engagement" },
+  { href: "#proof", label: "04 Results" },
   { href: "#ask", label: "05 Brief" },
 ] as const;
 
@@ -93,7 +93,7 @@ function IntroPage() {
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <span className="hero-gold-rule" aria-hidden />
             <p className="type-label min-w-0 truncate text-subtle">
-              Intake open · reply {COMPANY.responseSla}
+              Accepting new engagements · response {COMPANY.responseSla}
             </p>
           </div>
 
@@ -112,11 +112,11 @@ function IntroPage() {
                 AI &amp; Automation
               </p>
               <p className="type-lead mt-6 max-w-md">
-                Manual work is still your largest cost centre.
+                Manual work remains one of the largest controllable costs in operations.
               </p>
               <p className="type-body mt-3 max-w-md">
-                One scoped process at a time — written edges, proposal first,
-                deposit only after you approve.
+                We design and implement one high-impact process at a time — with written
+                scope, a formal proposal, and no deposit until you approve.
               </p>
 
               <ul className="metric-rail metric-rail-3d mt-7 max-w-xl">
@@ -135,7 +135,7 @@ function IntroPage() {
                   className="clip-corner w-full shadow-[var(--shadow-btn-accent)] sm:w-auto"
                 >
                   <Link to="/brief" onClick={() => tactileClick()}>
-                    Open a private brief
+                    Request a private brief
                     <ArrowRight className="size-4 opacity-80" />
                   </Link>
                 </Button>
@@ -143,7 +143,7 @@ function IntroPage() {
                   to="/services"
                   className="type-label text-center text-subtle transition-colors hover:text-accent sm:text-left"
                 >
-                  View services →
+                  Explore services →
                 </Link>
               </div>
             </div>
@@ -181,17 +181,17 @@ function IntroPage() {
         >
           <div className="section-index-stage min-w-0">
             <span className="section-index section-index-3d">01</span>
-            <p className="type-label mt-1 text-accent">Problem</p>
+            <p className="type-label mt-1 text-accent">Challenge</p>
           </div>
           <div className="min-w-0">
             <h2 className="type-display text-xl sm:text-2xl lg:text-[2.35rem]">
-              Manual work is still running the business.
+              Too much of the business still runs on manual work.
             </h2>
             <p className="type-body mt-3 max-w-2xl">
-              The same WhatsApp answers. Leads that never become jobs. Data
-              retyped between tools you already pay for. Numbers only when the
-              month closes. That is cost — not culture. We fix one process at a
-              time; deposit only after you approve the written proposal.
+              The same WhatsApp replies. Enquiries that never become jobs. Data retyped
+              between systems you already pay for. Performance visible only at month-end.
+              These are operational costs — not culture. We address one process at a time,
+              with a written proposal and deposit only after your approval.
             </p>
           </div>
         </ScrollReveal>
@@ -204,12 +204,12 @@ function IntroPage() {
           <div className="mb-5 flex min-w-0 flex-wrap items-end justify-between gap-3 sm:mb-6">
             <div className="section-index-stage min-w-0">
               <span className="section-index section-index-3d">02</span>
-              <p className="type-label mt-1 text-accent">Navigate</p>
+              <p className="type-label mt-1 text-accent">How to proceed</p>
               <h2 className="type-display mt-1.5 text-xl sm:text-2xl lg:text-3xl">
-                Three paths. One destination.
+                Three clear entry points. One disciplined outcome.
               </h2>
             </div>
-            <p className="type-label text-subtle">Ends in a private brief</p>
+            <p className="type-label text-subtle">Each path leads to a private brief</p>
           </div>
           <div className="path-grid-3d stagger-children grid w-full min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {PATHS.map((p) => (
@@ -241,7 +241,7 @@ function IntroPage() {
           <div className="mb-5 grid min-w-0 gap-3 sm:mb-6 lg:grid-cols-[minmax(0,0.26fr)_minmax(0,0.74fr)] lg:gap-8">
             <div className="section-index-stage">
               <span className="section-index section-index-3d">03</span>
-              <p className="type-label mt-1 text-accent">Engagement</p>
+              <p className="type-label mt-1 text-accent">Engagement model</p>
             </div>
             <h2 className="type-display text-xl sm:text-2xl lg:text-3xl">
               Brief · fit · proposal · deposit · build · handoff
@@ -258,7 +258,7 @@ function IntroPage() {
             ))}
           </ol>
           <p className="type-label mt-4 text-subtle">
-            No deposit until written proposal approval
+            No deposit is requested until the written proposal is approved
           </p>
         </ScrollReveal>
 
@@ -270,13 +270,13 @@ function IntroPage() {
           <div className="mb-5 flex min-w-0 flex-wrap items-end justify-between gap-3 sm:mb-6">
             <div className="section-index-stage min-w-0">
               <span className="section-index section-index-3d">04</span>
-              <p className="type-label mt-1 text-accent">Evidence</p>
+              <p className="type-label mt-1 text-accent">Selected results</p>
               <h2 className="type-display mt-1.5 text-xl sm:text-2xl lg:text-3xl">
-                Results in the field
+                Outcomes delivered in the field
               </h2>
             </div>
             <Link to="/work" className="type-label text-accent hover:opacity-80">
-              Full case file →
+              View full case file →
             </Link>
           </div>
           <div className="proof-grid-3d stagger-children grid w-full min-w-0 gap-3 sm:grid-cols-2">
@@ -309,8 +309,8 @@ function IntroPage() {
           </div>
           <div className="funnel-3d-stage min-w-0 max-w-full">
             <FunnelClose
-              title="Ready to automate one process"
-              body={`Private brief. Reply ${COMPANY.responseSla}. Build starts only after you approve written scope.`}
+              title="Begin with one high-value process"
+              body={`Submit a private brief. We respond ${COMPANY.responseSla}. Implementation begins only after you approve written scope.`}
               primary={
                 <Button
                   asChild
@@ -318,7 +318,7 @@ function IntroPage() {
                   className="clip-corner w-full bg-accent-fg text-accent shadow-lg hover:bg-accent-fg/90 sm:w-auto"
                 >
                   <Link to="/brief" onClick={() => tactileClick()}>
-                    Open a private brief
+                    Request a private brief
                     <ArrowRight className="size-4 opacity-80" />
                   </Link>
                 </Button>
@@ -330,7 +330,7 @@ function IntroPage() {
                   size="lg"
                   className="w-full text-accent-fg hover:bg-accent-fg/10 sm:w-auto"
                 >
-                  <Link to="/concerns">I have a specific pain</Link>
+                  <Link to="/concerns">I have a specific operational issue</Link>
                 </Button>
               }
             />
