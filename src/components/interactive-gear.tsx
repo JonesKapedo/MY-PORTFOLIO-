@@ -28,8 +28,8 @@ export function InteractiveGear({
     const px = (e.clientX - r.left) / r.width - 0.5;
     const py = (e.clientY - r.top) / r.height - 0.5;
     setTilt({
-      x: +(py * -14).toFixed(2),
-      y: +(px * 16).toFixed(2),
+      x: +(py * -18).toFixed(2),
+      y: +(px * 20).toFixed(2),
     });
   }, []);
 
@@ -44,23 +44,41 @@ export function InteractiveGear({
       onPointerMove={onMove}
       onPointerLeave={onLeave}
       aria-hidden
+      style={{
+        perspective: "900px",
+        perspectiveOrigin: "50% 45%",
+      }}
     >
       <div
         className="gear-3d-plane"
         style={{
           transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
+          transformStyle: "preserve-3d",
+          transition: "transform 0.35s ease-out",
         }}
       >
-        {/* Layer −2: ambient light, farthest */}
-        <div className="gear-layer gear-layer-glow" />
-        {/* Layer −1: soft ground plane */}
-        <div className="gear-layer gear-layer-floor" />
-        {/* Layer 0: machine */}
-        <div className="gear-layer gear-layer-mark">
+        <div
+          className="gear-layer gear-layer-glow"
+          style={{ transform: "translateZ(-40px)" }}
+        />
+        <div
+          className="gear-layer gear-layer-floor"
+          style={{ transform: "translateZ(-18px) rotateX(68deg)" }}
+        />
+        <div
+          className="gear-layer gear-layer-mark"
+          style={{
+            transform: "translateZ(12px)",
+            filter:
+              "drop-shadow(0 18px 28px rgba(0,0,0,0.55)) drop-shadow(0 4px 8px rgba(0,0,0,0.35))",
+          }}
+        >
           <GearSystem className="gear-atmosphere-mark h-auto w-full" />
         </div>
-        {/* Layer +1: specular rim (reads as nearer metal edge) */}
-        <div className="gear-layer gear-layer-rim" />
+        <div
+          className="gear-layer gear-layer-rim"
+          style={{ transform: "translateZ(28px)" }}
+        />
       </div>
     </div>
   );

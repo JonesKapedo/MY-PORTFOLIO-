@@ -17,11 +17,13 @@ export const Route = createFileRoute("/")({
   component: IntroPage,
   head: () => ({
     meta: [
-      { title: `${COMPANY.name} — ${COMPANY.subtitle}` },
+      {
+        title: `AI & Automation for operators — ${COMPANY.name}`,
+      },
       {
         name: "description",
         content:
-          "GREAT TURBINEZ delivers scoped AI and process automation for growing operators. Clear proposals, controlled delivery, measurable outcomes.",
+          "Scoped AI and process automation for growing operators. Clear proposals, controlled delivery, measurable outcomes. GREAT TURBINEZ.",
       },
     ],
   }),
@@ -36,24 +38,24 @@ const METRICS = [
 const PATHS = [
   {
     step: "01",
-    title: "Start from the operational pain",
-    body: "WhatsApp overload, lost enquiries, repeated data entry, and slow month-end reporting.",
+    title: "Name the operational problem",
+    body: "WhatsApp overload, lost enquiries, repeated data entry, and slow reporting.",
     to: "/concerns" as const,
-    cta: "Browse operational concerns",
+    cta: "Browse problems",
   },
   {
     step: "02",
-    title: "Review our services",
+    title: "Review automation services",
     body: "Delivery model, scope boundaries, and indicative investment ranges.",
     to: "/services" as const,
     cta: "View services",
   },
   {
     step: "03",
-    title: "Examine the evidence",
-    body: "Selected engagements: situation, solution installed, and observed results.",
+    title: "See installed results",
+    body: "Selected engagements: situation, solution, and observed outcomes.",
     to: "/work" as const,
-    cta: "View selected work",
+    cta: "View work",
   },
 ] as const;
 
@@ -89,37 +91,34 @@ function IntroPage() {
       className="page-enter !overflow-x-hidden !overflow-y-auto overscroll-contain !py-0 pt-2 pb-10 sm:pt-4 sm:pb-12"
     >
       <div className="flex w-full min-w-0 max-w-full flex-col">
-        <section className="title-zone relative min-w-0 max-w-full border-b border-line/20 pb-8 pt-1 sm:pb-10 lg:pb-12">
-          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+        {/* HERO — work first, brand second */}
+        <section className="title-zone relative min-w-0 max-w-full border-b border-line/20 pb-10 pt-2 sm:pb-12 lg:pb-14">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
             <span className="hero-gold-rule" aria-hidden />
-            <p className="type-label min-w-0 truncate text-subtle">
+            <p className="type-label text-subtle">
               Accepting new engagements · response {COMPANY.responseSla}
             </p>
+            <span className="hidden text-line sm:inline" aria-hidden>
+              ·
+            </span>
+            <p className="type-label text-muted/80">{COMPANY.name}</p>
           </div>
 
-          <div className="mt-8 grid min-w-0 items-center gap-8 lg:mt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10 xl:gap-14">
+          <div className="mt-8 grid min-w-0 items-center gap-10 lg:mt-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-12 xl:gap-16">
             <div className="min-w-0">
-              <h1 className="title-mark-stage min-w-0">
-                <span className="sr-only">{COMPANY.name}</span>
-                <span className="type-mark block max-w-full" aria-hidden>
-                  GREAT
-                </span>
-                <span className="type-mark block max-w-full" aria-hidden>
-                  TURBINEZ
-                </span>
-              </h1>
-              <p className="type-label mt-4 tracking-[0.28em] text-accent">
+              <p className="type-label tracking-[0.22em] text-accent">
                 AI &amp; Automation
               </p>
-              <p className="type-lead mt-6 max-w-md">
-                Manual work remains one of the largest controllable costs in operations.
-              </p>
-              <p className="type-body mt-3 max-w-md">
-                We design and implement one high-impact process at a time — with written
-                scope, a formal proposal, and no deposit until you approve.
+              <h1 className="type-display mt-3 max-w-xl text-[1.85rem] leading-[1.12] sm:text-4xl lg:text-[2.75rem]">
+                Scoped automation that removes expensive manual work — one process at a time.
+              </h1>
+              <p className="type-body mt-5 max-w-lg text-base text-muted sm:text-lg">
+                We design and implement high-ROI operational systems for growing
+                businesses: WhatsApp, leads, data entry, reporting, and ops
+                handoffs. Written proposal first. Deposit only after you approve.
               </p>
 
-              <ul className="metric-rail metric-rail-3d mt-7 max-w-xl">
+              <ul className="metric-rail metric-rail-3d mt-8 max-w-xl">
                 {METRICS.map((m) => (
                   <li key={m.label} className="metric-item metric-item-3d">
                     <span className="metric-value">{m.value}</span>
@@ -128,7 +127,7 @@ function IntroPage() {
                 ))}
               </ul>
 
-              <div className="mt-8 flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
+              <div className="mt-9 flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-5">
                 <Button
                   asChild
                   size="lg"
@@ -139,16 +138,35 @@ function IntroPage() {
                     <ArrowRight className="size-4 opacity-80" />
                   </Link>
                 </Button>
-                <Link
-                  to="/services"
-                  className="type-label text-center text-subtle transition-colors hover:text-accent sm:text-left"
-                >
-                  Explore services →
-                </Link>
+                <div className="flex flex-wrap items-center justify-center gap-4 sm:justify-start">
+                  <Link
+                    to="/services"
+                    className="type-label text-subtle transition-colors hover:text-accent"
+                  >
+                    Services →
+                  </Link>
+                  <Link
+                    to="/work"
+                    className="type-label text-subtle transition-colors hover:text-accent"
+                  >
+                    Work →
+                  </Link>
+                  <Link
+                    to="/concerns"
+                    className="type-label text-subtle transition-colors hover:text-accent"
+                  >
+                    Problems →
+                  </Link>
+                </div>
               </div>
             </div>
 
-            <InteractiveGear className="mx-auto w-full max-w-[280px] sm:max-w-[360px] lg:max-w-none lg:justify-self-end" />
+            <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[380px] lg:max-w-none lg:justify-self-end">
+              <InteractiveGear className="w-full" />
+              <p className="mt-3 text-center text-[10px] tracking-[0.18em] text-subtle uppercase">
+                Process systems · built for operators
+              </p>
+            </div>
           </div>
         </section>
 
@@ -188,10 +206,11 @@ function IntroPage() {
               Too much of the business still runs on manual work.
             </h2>
             <p className="type-body mt-3 max-w-2xl">
-              The same WhatsApp replies. Enquiries that never become jobs. Data retyped
-              between systems you already pay for. Performance visible only at month-end.
-              These are operational costs — not culture. We address one process at a time,
-              with a written proposal and deposit only after your approval.
+              The same WhatsApp replies. Enquiries that never become jobs. Data
+              retyped between systems you already pay for. Performance visible
+              only at month-end. These are operational costs — not culture. We
+              address one process at a time, with a written proposal and deposit
+              only after your approval.
             </p>
           </div>
         </ScrollReveal>
@@ -206,10 +225,10 @@ function IntroPage() {
               <span className="section-index section-index-3d">02</span>
               <p className="type-label mt-1 text-accent">How to proceed</p>
               <h2 className="type-display mt-1.5 text-xl sm:text-2xl lg:text-3xl">
-                Three clear entry points. One disciplined outcome.
+                Three clear entry points
               </h2>
             </div>
-            <p className="type-label text-subtle">Each path leads to a private brief</p>
+            <p className="type-label text-subtle">Each path ends in a private brief</p>
           </div>
           <div className="path-grid-3d stagger-children grid w-full min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {PATHS.map((p) => (

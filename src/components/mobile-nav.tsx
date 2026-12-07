@@ -1,8 +1,8 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   CircleHelp,
-  Compass,
   Handshake,
+  Home,
   LayoutGrid,
   Menu,
   PenLine,
@@ -18,7 +18,7 @@ const NAV_ICONS: Record<
   (typeof NAV)[number]["to"],
   ComponentType<{ className?: string; strokeWidth?: number }>
 > = {
-  "/": Compass,
+  "/": Home,
   "/work": Sparkles,
   "/services": LayoutGrid,
   "/concerns": CircleHelp,
@@ -73,7 +73,6 @@ export function MobileNav() {
         )}
       </button>
 
-      {/* Backdrop */}
       <div
         className={cn(
           "mobile-drawer-backdrop fixed inset-0 z-[55] bg-canvas/70 backdrop-blur-sm transition-opacity duration-300",
@@ -85,7 +84,6 @@ export function MobileNav() {
         onClick={() => setOpen(false)}
       />
 
-      {/* Drawer */}
       <div
         id="mobile-drawer"
         role="dialog"
@@ -98,10 +96,12 @@ export function MobileNav() {
       >
         <div className="flex items-center justify-between border-b border-line/40 px-5 py-4">
           <div className="min-w-0">
-            <p className="font-display text-lg font-semibold tracking-tight">
+            <p className="text-xs font-semibold tracking-[0.14em] text-accent uppercase">
+              {COMPANY.subtitle}
+            </p>
+            <p className="mt-0.5 font-display text-base font-semibold tracking-tight">
               {COMPANY.name}
             </p>
-            <p className="type-label mt-0.5 text-subtle">{COMPANY.subtitle}</p>
           </div>
           <button
             type="button"
@@ -114,6 +114,9 @@ export function MobileNav() {
         </div>
 
         <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 py-4">
+          <p className="px-3 pb-2 text-[10px] font-semibold tracking-[0.16em] text-subtle uppercase">
+            Main menu
+          </p>
           {NAV.map((item) => {
             const active = isActive(item.to);
             const Icon = NAV_ICONS[item.to];
@@ -145,7 +148,7 @@ export function MobileNav() {
             onClick={() => tactileClick()}
             className="clip-corner flex w-full items-center justify-center gap-2 bg-accent px-4 py-3 text-xs font-semibold tracking-wider text-accent-fg uppercase"
           >
-            Open a private brief
+            Request a private brief
           </Link>
         </div>
       </div>
