@@ -1,0 +1,298 @@
+/*
+ * Immersive theme override
+ * Dark: deep navy-black + red accent + blue signal
+ * Light: white / black + red accent
+ * Prefer soft shadows over hard borders
+ */
+
+html,
+html.dark {
+  --color-canvas: #06080f;
+  --color-surface: #0c101a;
+  --color-raised: #141a28;
+  --color-fg: #f4f6fb;
+  --color-muted: #9aa3b5;
+  --color-subtle: #6b7385;
+  --color-line: transparent;
+  --color-accent: #e11d48;
+  --color-accent-fg: #fff5f7;
+  --color-signal: #3b82f6;
+  --color-danger: #f43f5e;
+
+  --shadow-border: 0 8px 28px -18px rgb(0 0 0 / 0.55);
+  --shadow-border-hover: 0 12px 32px -14px color-mix(in oklab, var(--color-accent) 28%, transparent);
+  --shadow-card: 0 14px 40px -20px rgb(0 0 0 / 0.55);
+  --shadow-card-hover:
+    0 22px 50px -18px rgb(0 0 0 / 0.6),
+    0 0 0 1px color-mix(in oklab, var(--color-accent) 18%, transparent);
+  --shadow-focus: 0 0 0 3px color-mix(in oklab, var(--color-accent) 35%, transparent);
+  --shadow-btn: 0 8px 22px -12px rgb(0 0 0 / 0.45);
+  --shadow-btn-accent: 0 12px 32px -10px color-mix(in oklab, var(--color-accent) 45%, transparent);
+  --shadow-elevated: 0 18px 48px -20px rgb(0 0 0 / 0.55);
+  --shadow-dock: 0 16px 40px -16px rgb(0 0 0 / 0.5);
+  --shadow-tile:
+    0 16px 42px -22px rgb(0 0 0 / 0.6),
+    0 0 40px -20px color-mix(in oklab, var(--color-signal) 18%, transparent);
+  --shadow-tile-hover:
+    0 24px 56px -18px rgb(0 0 0 / 0.65),
+    0 0 48px -12px color-mix(in oklab, var(--color-accent) 22%, transparent);
+}
+
+html.light {
+  --color-canvas: #ffffff;
+  --color-surface: #f6f6f7;
+  --color-raised: #ffffff;
+  --color-fg: #0a0a0a;
+  --color-muted: #404040;
+  --color-subtle: #737373;
+  --color-line: transparent;
+  --color-accent: #dc2626;
+  --color-accent-fg: #ffffff;
+  --color-signal: #171717;
+  --color-danger: #b91c1c;
+
+  --shadow-border: 0 8px 24px -16px rgb(0 0 0 / 0.08);
+  --shadow-border-hover: 0 12px 28px -12px color-mix(in oklab, var(--color-accent) 18%, transparent);
+  --shadow-card: 0 12px 32px -18px rgb(0 0 0 / 0.1);
+  --shadow-card-hover:
+    0 18px 40px -14px rgb(0 0 0 / 0.12),
+    0 0 0 1px color-mix(in oklab, var(--color-accent) 12%, transparent);
+  --shadow-btn: 0 6px 16px -10px rgb(0 0 0 / 0.08);
+  --shadow-btn-accent: 0 10px 24px -10px color-mix(in oklab, var(--color-accent) 28%, transparent);
+  --shadow-elevated: 0 16px 40px -18px rgb(0 0 0 / 0.1);
+  --shadow-dock: 0 12px 32px -14px rgb(0 0 0 / 0.08);
+  --shadow-tile:
+    0 14px 36px -18px rgb(0 0 0 / 0.1),
+    0 0 0 1px rgb(0 0 0 / 0.04);
+  --shadow-tile-hover:
+    0 20px 44px -16px rgb(0 0 0 / 0.12),
+    0 0 0 1px color-mix(in oklab, var(--color-accent) 16%, transparent);
+}
+
+/* Soft surfaces — kill hard outlines site-wide where possible */
+.path-tile,
+.proof-tile,
+.process-rail,
+.service-card,
+.chapter-sticky {
+  border: none !important;
+  border-color: transparent !important;
+}
+
+.metric-rail {
+  border: none !important;
+  box-shadow: var(--shadow-tile);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--color-surface) 80%, transparent);
+  overflow: hidden;
+}
+
+.metric-item {
+  border: none !important;
+  padding: 0.85rem 1rem !important;
+  box-shadow: inset -1px 0 0 color-mix(in oklab, var(--color-fg) 6%, transparent);
+}
+
+.metric-item:last-child {
+  box-shadow: none !important;
+}
+
+.process-rail li,
+.process-step {
+  border: none !important;
+  box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--color-fg) 5%, transparent);
+}
+
+@media (min-width: 768px) {
+  .process-rail li,
+  .process-step {
+    box-shadow: inset -1px 0 0 color-mix(in oklab, var(--color-fg) 5%, transparent);
+  }
+  .process-rail li:last-child,
+  .process-step:last-child {
+    box-shadow: none !important;
+  }
+}
+
+.chapter-sticky {
+  box-shadow: 0 16px 40px -24px rgb(0 0 0 / 0.45) !important;
+  background: color-mix(in oklab, var(--color-canvas) 92%, transparent) !important;
+  backdrop-filter: blur(16px);
+}
+
+html.light .chapter-sticky {
+  box-shadow: 0 12px 32px -20px rgb(0 0 0 / 0.1) !important;
+}
+
+/* Subtle immersive field */
+.bg-atmosphere .bg-canvas-base {
+  background: var(--color-canvas) !important;
+}
+
+.bg-atmosphere .bg-mesh,
+.bg-atmosphere .bg-brand-banner,
+.bg-atmosphere .bg-brand-fade,
+.bg-atmosphere .bg-grain,
+.page-field-grid,
+.page-field-gear,
+.page-field-particles,
+.page-field-icons,
+.page-field-numeral,
+.page-field-brand-strip {
+  display: none !important;
+}
+
+.bg-atmosphere .bg-orb {
+  opacity: 0.35 !important;
+  filter: blur(80px) !important;
+}
+
+html.dark .bg-atmosphere .bg-orb-a {
+  background: radial-gradient(circle, color-mix(in oklab, var(--color-accent) 40%, transparent), transparent 70%) !important;
+}
+
+html.dark .bg-atmosphere .bg-orb-b {
+  background: radial-gradient(circle, color-mix(in oklab, var(--color-signal) 35%, transparent), transparent 70%) !important;
+}
+
+html.light .bg-atmosphere .bg-orb {
+  opacity: 0.2 !important;
+}
+
+html.light .bg-atmosphere .bg-orb-a {
+  background: radial-gradient(circle, color-mix(in oklab, var(--color-accent) 25%, transparent), transparent 70%) !important;
+}
+
+html.light .bg-atmosphere .bg-orb-b {
+  background: radial-gradient(circle, rgb(0 0 0 / 0.06), transparent 70%) !important;
+}
+
+.bg-atmosphere .bg-vignette {
+  opacity: 0.45 !important;
+}
+
+/* Immersive hero visual */
+.hero-immersive {
+  position: relative;
+  isolation: isolate;
+  min-height: 240px;
+  border-radius: 1.75rem;
+  overflow: hidden;
+  box-shadow: var(--shadow-elevated);
+  background:
+    radial-gradient(120% 90% at 20% 20%, color-mix(in oklab, var(--color-accent) 28%, transparent), transparent 55%),
+    radial-gradient(100% 80% at 85% 30%, color-mix(in oklab, var(--color-signal) 30%, transparent), transparent 50%),
+    radial-gradient(80% 70% at 50% 100%, color-mix(in oklab, var(--color-accent) 18%, transparent), transparent 55%),
+    var(--color-raised);
+}
+
+html.light .hero-immersive {
+  background:
+    radial-gradient(120% 90% at 15% 15%, color-mix(in oklab, var(--color-accent) 16%, transparent), transparent 55%),
+    radial-gradient(100% 80% at 90% 25%, rgb(0 0 0 / 0.05), transparent 50%),
+    var(--color-surface);
+}
+
+.hero-immersive-glow {
+  position: absolute;
+  inset: -20%;
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    color-mix(in oklab, var(--color-accent) 25%, transparent),
+    color-mix(in oklab, var(--color-signal) 22%, transparent),
+    transparent 55%,
+    color-mix(in oklab, var(--color-accent) 18%, transparent)
+  );
+  animation: immersive-spin 28s linear infinite;
+  opacity: 0.55;
+  filter: blur(40px);
+}
+
+html.light .hero-immersive-glow {
+  opacity: 0.35;
+}
+
+.hero-immersive-core {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-height: 240px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .hero-immersive,
+  .hero-immersive-core {
+    min-height: 300px;
+  }
+}
+
+.hero-immersive-kicker {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--color-accent) 85%, var(--color-fg));
+}
+
+.hero-immersive-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--color-fg);
+  max-width: 14ch;
+}
+
+.hero-immersive-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.hero-immersive-chip {
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--color-canvas) 55%, transparent);
+  box-shadow: var(--shadow-border);
+  padding: 0.35rem 0.7rem;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-muted);
+  backdrop-filter: blur(10px);
+}
+
+@keyframes immersive-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-immersive-glow {
+    animation: none;
+  }
+}
+
+/* Soft nav rail */
+aside .pointer-events-auto {
+  border: none !important;
+  box-shadow: var(--shadow-elevated) !important;
+  background: color-mix(in oklab, var(--color-canvas) 88%, transparent) !important;
+}
+
+/* Soft section separators instead of hard borders */
+.section-block.border-b {
+  border-bottom-color: transparent !important;
+  box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--color-fg) 6%, transparent);
+}
+
+.title-zone.border-b {
+  border-bottom-color: transparent !important;
+  box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--color-fg) 6%, transparent);
+}

@@ -27,7 +27,7 @@ function applyTheme(theme: Theme) {
   root.style.colorScheme = theme;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", theme === "light" ? "#f4f1ea" : "#050505");
+    meta.setAttribute("content", theme === "light" ? "#ffffff" : "#06080f");
   }
 }
 
