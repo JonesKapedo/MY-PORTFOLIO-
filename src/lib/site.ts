@@ -540,7 +540,7 @@ export const PROJECTS: Project[] = [
     name: "Olkaria Pulse",
     sector: "Energy",
     place: "Kenya",
-    situation: "Unplanned halts surfaced too late on scoped units.",
+    situation: "Unplannedhalts surfaced too late on scoped units.",
     installed: "Operational signals for earlier attention.",
     outcome: "Fewer unplannedhalts on two units",
     status: "In build",
@@ -548,11 +548,12 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+/** Primary navigation — labels optimised for first-time visitors. */
 export const NAV = [
-  { to: "/", label: "Intro" },
-  { to: "/work", label: "Work" },
+  { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
-  { to: "/concerns", label: "Concerns" },
+  { to: "/work", label: "Work" },
+  { to: "/concerns", label: "Problems" },
   { to: "/partners", label: "Partners" },
   { to: "/brief", label: "Brief" },
 ] as const;
