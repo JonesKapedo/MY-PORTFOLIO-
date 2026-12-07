@@ -13,6 +13,7 @@ import { ThemeProvider } from "@/lib/theme";
 import appCss from "../styles.css?url";
 import extrasCss from "../styles-extras.css?url";
 import a11yCss from "../styles-a11y-atmosphere.css?url";
+import immersiveCss from "../styles-theme-immersive.css?url";
 
 const themeBootScript = `(function(){try{var t=localStorage.getItem("gt-theme");if(t!=="light"&&t!=="dark")t="dark";var r=document.documentElement;r.classList.toggle("light",t==="light");r.classList.toggle("dark",t==="dark");r.style.colorScheme=t;}catch(e){document.documentElement.classList.add("dark");}})();
 `;
@@ -32,7 +33,7 @@ export const Route = createRootRoute({
         content:
           "GREAT TURBINEZ — AI & Automation for Kenyan operators. Scoped process automation, written proposal first, deposit only after you approve.",
       },
-      { name: "theme-color", content: "#000000" },
+      { name: "theme-color", content: "#06080f" },
       { name: "color-scheme", content: "dark light" },
     ],
     links: [
@@ -40,6 +41,7 @@ export const Route = createRootRoute({
       { rel: "stylesheet", href: appCss },
       { rel: "stylesheet", href: extrasCss },
       { rel: "stylesheet", href: a11yCss },
+      { rel: "stylesheet", href: immersiveCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -94,7 +96,7 @@ function NotFound() {
       </p>
       <Link
         to="/"
-        className="mt-8 inline-flex h-11 items-center rounded-md bg-accent px-5 text-sm font-medium text-accent-fg"
+        className="mt-8 inline-flex h-11 items-center rounded-md bg-accent px-5 text-sm font-medium text-accent-fg shadow-[var(--shadow-btn-accent)]"
       >
         Home
       </Link>

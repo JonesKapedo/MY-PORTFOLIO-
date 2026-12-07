@@ -9,7 +9,7 @@ export function BackgroundAtmosphere() {
 
   return (
     <div
-      className="bg"bg-atmosphere"}
+      className="bg-atmosphere"
       data-shell={isIntro ? "intro" : "inner"}
       aria-hidden
     >

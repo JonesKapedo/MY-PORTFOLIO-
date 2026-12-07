@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { InteractiveGear } from "@/components/interactive-gear";
+import { HeroImmersive } from "@/components/hero-immersive";
 import { FunnelClose, PageFrame } from "@/components/page-frame";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { Badge } from "@/components/ui/badge";
@@ -91,14 +91,13 @@ function IntroPage() {
       className="page-enter !overflow-x-hidden !overflow-y-auto overscroll-contain !py-0 pt-2 pb-10 sm:pt-4 sm:pb-12"
     >
       <div className="flex w-full min-w-0 max-w-full flex-col">
-        {/* HERO — work first, brand second */}
-        <section className="title-zone relative min-w-0 max-w-full border-b border-line/20 pb-10 pt-2 sm:pb-12 lg:pb-14">
+        <section className="title-zone relative min-w-0 max-w-full pb-10 pt-2 sm:pb-12 lg:pb-14">
           <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
             <span className="hero-gold-rule" aria-hidden />
             <p className="type-label text-subtle">
               Accepting new engagements · response {COMPANY.responseSla}
             </p>
-            <span className="hidden text-line sm:inline" aria-hidden>
+            <span className="hidden text-subtle/40 sm:inline" aria-hidden>
               ·
             </span>
             <p className="type-label text-muted/80">{COMPANY.name}</p>
@@ -161,12 +160,7 @@ function IntroPage() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[300px] sm:max-w-[380px] lg:max-w-none lg:justify-self-end">
-              <InteractiveGear className="w-full" />
-              <p className="mt-3 text-center text-[10px] tracking-[0.18em] text-subtle uppercase">
-                Process systems · built for operators
-              </p>
-            </div>
+            <HeroImmersive className="mx-auto w-full max-w-[360px] lg:max-w-none lg:justify-self-end" />
           </div>
         </section>
 
@@ -195,7 +189,7 @@ function IntroPage() {
         <ScrollReveal
           as="section"
           id="problem"
-          className="section-block grid min-w-0 max-w-full scroll-mt-12 gap-4 border-b border-line/35 sm:gap-5 lg:grid-cols-[minmax(0,0.26fr)_minmax(0,0.74fr)] lg:gap-8"
+          className="section-block grid min-w-0 max-w-full scroll-mt-12 gap-4 sm:gap-5 lg:grid-cols-[minmax(0,0.26fr)_minmax(0,0.74fr)] lg:gap-8"
         >
           <div className="section-index-stage min-w-0">
             <span className="section-index section-index-3d">01</span>
@@ -218,7 +212,7 @@ function IntroPage() {
         <ScrollReveal
           as="section"
           id="paths"
-          className="section-block min-w-0 max-w-full scroll-mt-12 border-b border-line/35"
+          className="section-block min-w-0 max-w-full scroll-mt-12"
         >
           <div className="mb-5 flex min-w-0 flex-wrap items-end justify-between gap-3 sm:mb-6">
             <div className="section-index-stage min-w-0">
@@ -236,7 +230,7 @@ function IntroPage() {
                 key={p.step}
                 to={p.to}
                 onClick={() => tactileClick()}
-                className="path-tile path-tile-3d group flex min-w-0 flex-col p-4 sm:p-5"
+                className="path-tile path-tile-3d group flex min-w-0 flex-col rounded-2xl p-4 sm:p-5"
               >
                 <span className="type-label text-accent">{p.step}</span>
                 <h3 className="type-title mt-2 group-hover:text-accent">
@@ -255,7 +249,7 @@ function IntroPage() {
         <ScrollReveal
           as="section"
           id="method"
-          className="section-block min-w-0 max-w-full scroll-mt-12 border-b border-line/35"
+          className="section-block min-w-0 max-w-full scroll-mt-12"
         >
           <div className="mb-5 grid min-w-0 gap-3 sm:mb-6 lg:grid-cols-[minmax(0,0.26fr)_minmax(0,0.74fr)] lg:gap-8">
             <div className="section-index-stage">
@@ -266,7 +260,7 @@ function IntroPage() {
               Brief · fit · proposal · deposit · build · handoff
             </h2>
           </div>
-          <ol className="process-rail process-rail-3d">
+          <ol className="process-rail process-rail-3d rounded-2xl">
             {ENGAGEMENT_STEPS.map((step, i) => (
               <li key={step} className="process-step process-step-3d">
                 <span className="type-label text-accent">
@@ -284,7 +278,7 @@ function IntroPage() {
         <ScrollReveal
           as="section"
           id="proof"
-          className="section-block min-w-0 max-w-full scroll-mt-12 border-b border-line/35"
+          className="section-block min-w-0 max-w-full scroll-mt-12"
         >
           <div className="mb-5 flex min-w-0 flex-wrap items-end justify-between gap-3 sm:mb-6">
             <div className="section-index-stage min-w-0">
@@ -302,7 +296,7 @@ function IntroPage() {
             {PROJECTS.slice(0, 4).map((p) => (
               <article
                 key={p.id}
-                className="proof-tile proof-tile-3d min-w-0 px-4 py-4 sm:px-5"
+                className="proof-tile proof-tile-3d min-w-0 rounded-2xl px-4 py-4 sm:px-5"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant={p.status === "Live" ? "live" : "default"}>
