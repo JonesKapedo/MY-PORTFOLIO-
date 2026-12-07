@@ -22,7 +22,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
       <MobileNav />
       <SiteSidebar />
 
-      <div className="relative z-10 flex h-full min-h-0 w-full min-w-0 max-w-[100vw] flex-col overflow-hidden md:pl-16 lg:pl-20">
+      <div className="relative z-10 flex h-full min-h-0 w-full min-w-0 max-w-[100vw] flex-col overflow-hidden md:pl-[4.25rem] lg:pl-[9.5rem]">
         <main
           id="main"
           className="flex min-h-0 min-w-0 max-w-full flex-1 flex-col overflow-x-hidden overflow-y-hidden pt-12 md:pt-0"
